@@ -1,0 +1,22 @@
+{
+  "name": "opfs-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "postinstall": "wxt prepare",
+    "check": "tsc --noEmit",
+    "build": "wxt build",
+    "build:edge": "wxt build -b edge",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "build:safari": "wxt build -b safari --mv3",
+    "console": "node scripts/console.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0",
+    "wxt": "0.21.5"
+  }
+}

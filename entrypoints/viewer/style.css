@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.5 system-ui, sans-serif;
+  color: CanvasText;
+  background: Canvas;
+  --border: color-mix(in srgb, CanvasText 22%, Canvas);
+}
+
+body {
+  margin: 0;
+}
+
+header,
+main {
+  padding: 12px 16px;
+}
+
+header {
+  border-block-end: 1px solid var(--border);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  padding: 4px 10px;
+}
+
+button:focus-visible,
+pre:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+p:empty {
+  margin: 0;
+}
+
+#path,
+pre {
+  font-family: ui-monospace, monospace;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  border-block-end: 1px solid var(--border);
+}
+
+li button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+li button:hover {
+  background: color-mix(in srgb, Highlight 12%, Canvas);
+}
+
+pre {
+  padding: 12px;
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  max-height: 60vh;
+}
