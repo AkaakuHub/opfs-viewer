@@ -4,14 +4,14 @@
 
 ## セットアップ
 
-Node.js 22.18以降で`npm ci`を実行します。`npm run check`で型を検査します。
+Node.js 22.18以降と[Vite+](https://viteplus.dev/)を用意し、`vp install --frozen-lockfile`を実行します。`vp run check`で型を検査します。
 
 | 対象 | ビルド | 読み込み先 |
 | --- | --- | --- |
-| Chrome | `npm run build` | `chrome://extensions`のデベロッパーモードで`.output/chrome-mv3`を読み込む |
-| Edge | `npm run build:edge` | `edge://extensions`の開発者モードで`.output/edge-mv3`を読み込む |
-| Firefox | `npm run build:firefox` | `about:debugging#/runtime/this-firefox`で`.output/firefox-mv3/manifest.json`を一時読み込みする |
-| macOS Safari | `npm run build:safari` | Safariの「設定」→「デベロッパ」から`.output/safari-mv3`を一時読み込みする |
+| Chrome | `vp run build` | `chrome://extensions`のデベロッパーモードで`.output/chrome-mv3`を読み込む |
+| Edge | `vp run build:edge` | `edge://extensions`の開発者モードで`.output/edge-mv3`を読み込む |
+| Firefox | `vp run build:firefox` | `about:debugging#/runtime/this-firefox`で`.output/firefox-mv3/manifest.json`を一時読み込みする |
+| macOS Safari | `vp run build:safari` | Safariの「設定」→「デベロッパ」から`.output/safari-mv3`を一時読み込みする |
 
 対象ページのDevToolsまたはWeb Inspectorを開き、**OPFS Viewer**を選びます。Safariで求められた場合は対象サイトへのアクセスを許可します。一時読み込みを提供しないmacOS Safariでは、MacのXcodeで`xcrun safari-web-extension-packager "$PWD/.output/safari-mv3" --macos-only`を実行してインストール用アプリを作成することができます。
 
@@ -19,7 +19,20 @@ Node.js 22.18以降で`npm ci`を実行します。`npm run check`で型を検�
 
 ## iPhone Safari
 
-Macで`npm run build:safari`を実行し、Xcodeの`xcrun safari-web-extension-packager "$PWD/.output/safari-mv3" --ios-only`でiOSアプリを作成します。XcodeでiPhoneを選んで署名・インストールし、iPhoneのSafari設定で拡張機能を有効にします。対象ページを開き、Safariのページメニューから**OPFS Viewer**を選んで、そのサイトへのアクセスを許可します。ポップアップでフォルダーを移動し、ファイルをプレビューすることができます。ポップアップを使うにはSafari 17以降が必要です。iPhone実機での動作は未確認です。[Appleのパッケージ化手順](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari) · [Appleのテスト手順](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)
+### ショートカットで試す
+
+iPhoneのショートカットでも、Safariで開いたページのOPFSを確認することができます。Apple Developer Programへの加入やアプリのインストールは不要です。
+
+1. 「設定」→「アプリ」→「ショートカット」→「詳細」でスクリプトの実行を許可します。
+2. ショートカットを作り、「共有シートに表示」をオンにして、入力の種類を「SafariのWebページ」にします。
+3. 「WebページでJavaScriptを実行」に`vp run console --shortcut list`が表示するJavaScriptを貼ります。次に「結果を表示」を追加します。
+4. Safariで対象ページを開き、共有メニューからショートカットを実行します。
+
+この手順はiPhone実機で未確認です。[Appleのショートカット設定手順](https://support.apple.com/guide/shortcuts/use-the-run-javascript-on-webpage-action-apdb71a01d93/ios)
+
+### 拡張機能をインストールする
+
+Macで`vp run build:safari`を実行し、Xcodeの`xcrun safari-web-extension-packager "$PWD/.output/safari-mv3" --ios-only`でiOSアプリを作成します。AppleはSafari Web拡張のiPhone実機テストにApple Developer Programへの加入が必要と案内しています。実機テストはXcodeから直接インストールするため、App Storeへの公開は不要です。Safari 17以降の対象ページでOPFS Viewerを選び、サイトへのアクセスを許可します。iPhone実機での動作は未確認です。[Appleのパッケージ化手順](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari) · [Appleの実機テスト手順](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)
 
 ### Macからリモート検査する
 
@@ -28,9 +41,9 @@ iPhoneの「設定」→「アプリ」→「Safari」→「詳細」で「Web�
 次のコマンドが出力するJavaScriptを、対象ページのトップフレームを選んだWeb Inspectorのコンソールで実行します。パスは階層ごとに引数で渡します。
 
 ```bash
-npm run --silent console -- list
-npm run --silent console -- list 'example directory'
-npm run --silent console -- preview 'example directory' 'notes.txt'
+vp run console list
+vp run console list 'example directory'
+vp run console preview 'example directory' 'notes.txt'
 ```
 
 一覧とプレビューはMacのコンソールに表示されます。
