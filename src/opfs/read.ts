@@ -31,7 +31,7 @@ export type Result = {
 };
 
 // This function is serialized into the inspected page and the Safari console.
-export async function readOpfs(request: Request, expected?: Scope): Promise<Result> {
+export async function readOpfs(request: Request, expected?: Scope | null): Promise<Result> {
   const scope = { origin: self.origin, documentStarted: performance.timeOrigin };
   if (self !== top || !isSecureContext || scope.origin === 'null' ||
       !/^https?:\/\//.test(scope.origin) || typeof navigator.storage?.getDirectory !== 'function') {

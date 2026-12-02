@@ -12,7 +12,7 @@ export default defineConfig({
         },
       },
     } : {}),
-    ...(browser === 'safari' ? { permissions: ['devtools'] } : {}),
+    ...(browser === 'safari' ? { permissions: ['devtools', 'activeTab', 'scripting'] } : {}),
   }),
   vite: () => ({ build: { target: 'esnext' } }),
 });

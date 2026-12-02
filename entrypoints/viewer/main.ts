@@ -1,7 +1,17 @@
 import { browser } from 'wxt/browser';
-import { inspect } from '../../src/devtools/bridge.ts';
+import { activeTabReader } from '../../src/devtools/activeTab.ts';
+import { inspect as inspectDevtools } from '../../src/devtools/bridge.ts';
 import type { Listing, Preview, Request, Scope } from '../../src/opfs/read.ts';
+import markup from '../../src/ui/viewer.html?raw';
 import './style.css';
+
+const reader = document.documentElement.dataset.surface === 'popup'
+  ? activeTabReader()
+  : {
+    inspect: inspectDevtools,
+    onNavigated: (clear: () => void) => browser.devtools.network.onNavigated.addListener(clear),
+  };
+document.body.insertAdjacentHTML('afterbegin', markup);
 
 function element<T extends keyof HTMLElementTagNameMap>(tag: T, id: string) {
   const node = document.querySelector<HTMLElementTagNameMap[T]>(`${tag}#${id}`);
@@ -73,7 +83,7 @@ async function load(request: Request, moveFocus = false) {
   path.textContent = `/${request.path.join('/')}`;
   current = request;
   try {
-    const result = await inspect(request, scope, signal);
+    const result = await reader.inspect(request, scope, signal);
     if (signal.aborted) return;
     scope = result.scope;
     origin.textContent = scope.origin;
@@ -101,7 +111,7 @@ function loadRoot() {
 root.addEventListener('click', loadRoot);
 up.addEventListener('click', () => void load({ action: 'list', path: current.path.slice(0, -1) }, true));
 reload.addEventListener('click', () => void load(current));
-browser.devtools.network.onNavigated.addListener(() => {
+reader.onNavigated(() => {
   navigation.abort();
   navigation = new AbortController();
   scope = undefined;
